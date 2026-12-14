@@ -92,7 +92,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>html,body{background:#0b0e18 !important;margin:0;padding:0;overflow:hidden;}canvas{image-rendering:pixelated !important;image-rendering:crisp-edges !important;}</style>
+<style>html,body{background:#0b0e18 !important;margin:0;padding:0;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;}canvas{image-rendering:pixelated !important;image-rendering:crisp-edges !important;}#audio-hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(12,15,26,0.88);color:#ffe89c;border:1px solid #d4af48;padding:6px 14px;border-radius:4px;font-size:13px;letter-spacing:0.5px;z-index:9999;pointer-events:none;transition:opacity 0.4s ease;box-shadow:0 4px 16px rgba(0,0,0,0.5);}#audio-hint.hide{opacity:0;}</style><script>(function(){const ctxs=[];const Orig=window.AudioContext||window.webkitAudioContext;if(Orig){const P=function(...a){const c=new Orig(...a);ctxs.push(c);return c;};P.prototype=Orig.prototype;window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;}window.__rsAudioCtxs=ctxs;function unlock(){ctxs.forEach(c=>{if(c&&c.state==='suspended'&&c.resume)c.resume().catch(()=>{});});const h=document.getElementById('audio-hint');if(h)h.classList.add('hide');}window.addEventListener('pointerdown',unlock,{capture:true});window.addEventListener('keydown',unlock,{capture:true});window.addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.id='audio-hint';d.textContent='点击画面或按任意键开启原声配乐与音效';document.body.appendChild(d);});})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +111,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":77700276,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":77701636,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
