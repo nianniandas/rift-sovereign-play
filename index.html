@@ -1,220 +1,149 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>《裂界王旗 / Rift Sovereign》在线试玩</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<title>《裂界王旗 / Rift Sovereign》在线试玩</title>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png" />
+<style>
+html, body, #canvas { margin: 0; padding: 0; border: 0; width: 100%; height: 100%; }
+body { color: #f6e7c1; background: #0b0e18; overflow: hidden; touch-action: none; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+#canvas { display: block; image-rendering: pixelated !important; image-rendering: crisp-edges !important; }
+#canvas:focus { outline: none; }
 #status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
+  position: fixed; inset: 0;
+  background: radial-gradient(circle at 50% 42%, #1a2340 0%, #0d1222 52%, #070911 100%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px;
+  z-index: 100; transition: opacity 0.45s ease;
 }
-
 #status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
+  width: min(360px, 72vw); height: auto;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.72));
 }
-
-#status-splash.show-image--false {
-	display: none;
+#status-title {
+  font-size: clamp(20px, 3vw, 28px); font-weight: 800; letter-spacing: 6px;
+  color: #ffe89e; text-shadow: 0 2px 0 #1b1208, 0 0 18px rgba(255, 212, 70, 0.35);
+  margin: 0;
 }
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
+#status-sub {
+  font-size: 12px; letter-spacing: 3px; color: #9fb2d4; margin: -8px 0 6px;
 }
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
+#progress-wrap {
+  width: min(360px, 76vw); height: 10px;
+  background: rgba(8, 11, 20, 0.92);
+  border: 1px solid #c9a44c; border-radius: 3px; padding: 2px;
+  box-shadow: 0 0 16px rgba(201, 164, 76, 0.22);
 }
-
-#status-progress, #status-notice {
-	display: none;
+#progress-fill {
+  width: 4%; height: 100%;
+  background: linear-gradient(90deg, #b88424 0%, #ffd44d 60%, #fff4b8 100%);
+  border-radius: 1px; transition: width 0.14s ease-out;
 }
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
+#status-label {
+  font-size: 13px; color: #d8c89e; letter-spacing: 0.8px; min-height: 20px;
 }
-
+#status-tips {
+  font-size: 12px; color: #7e8fae; margin-top: 8px; text-align: center; padding: 0 16px; line-height: 1.6;
+}
 #status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
+  display: none; max-width: 520px; background: #4a1f2b; border: 1px solid #b84b62;
+  color: #ffe6ea; padding: 12px 18px; border-radius: 6px; font-size: 13px; line-height: 1.5; text-align: center;
 }
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>html,body{background:#0b0e18 !important;margin:0;padding:0;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;}canvas{image-rendering:pixelated !important;image-rendering:crisp-edges !important;}#audio-hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(12,15,26,0.88);color:#ffe89c;border:1px solid #d4af48;padding:6px 14px;border-radius:4px;font-size:13px;letter-spacing:0.5px;z-index:9999;pointer-events:none;transition:opacity 0.4s ease;box-shadow:0 4px 16px rgba(0,0,0,0.5);}#audio-hint.hide{opacity:0;}</style><script>(function(){const ctxs=[];const Orig=window.AudioContext||window.webkitAudioContext;if(Orig){const P=function(...a){const c=new Orig(...a);ctxs.push(c);return c;};P.prototype=Orig.prototype;window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;}window.__rsAudioCtxs=ctxs;function unlock(){ctxs.forEach(c=>{if(c&&c.state==='suspended'&&c.resume)c.resume().catch(()=>{});});const h=document.getElementById('audio-hint');if(h)h.classList.add('hide');}window.addEventListener('pointerdown',unlock,{capture:true});window.addEventListener('keydown',unlock,{capture:true});window.addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.id='audio-hint';d.textContent='点击画面或按任意键开启原声配乐与音效';document.body.appendChild(d);});})();</script>
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
+#audio-hint {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  background: rgba(12, 15, 26, 0.9); color: #ffe89c; border: 1px solid #d4af48;
+  padding: 6px 14px; border-radius: 4px; font-size: 13px; letter-spacing: 0.5px;
+  z-index: 9999; pointer-events: none; transition: opacity 0.4s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); display: none;
+}
+#audio-hint.show { display: block; }
+#audio-hint.hide { opacity: 0; }
+</style>
+<script>
+(function(){
+  const ctxs = [];
+  const Orig = window.AudioContext || window.webkitAudioContext;
+  if (Orig) {
+    const P = function(...a){ const c = new Orig(...a); ctxs.push(c); return c; };
+    P.prototype = Orig.prototype;
+    window.AudioContext = P;
+    if (window.webkitAudioContext) window.webkitAudioContext = P;
+  }
+  window.__rsAudioCtxs = ctxs;
+  window.__rsUnlocked = false;
+  function unlock(){
+    window.__rsUnlocked = true;
+    ctxs.forEach(c => { if (c && c.state === 'suspended' && c.resume) c.resume().catch(()=>{}); });
+    const h = document.getElementById('audio-hint');
+    if (h) h.classList.add('hide');
+  }
+  window.addEventListener('pointerdown', unlock, { capture: true });
+  window.addEventListener('keydown', unlock, { capture: true });
+})();
+</script>
+</head>
+<body>
+<canvas id="canvas">您的浏览器暂不支持 HTML5 Canvas / WebGL2。</canvas>
+<noscript>请启用 JavaScript 以运行《裂界王旗》。</noscript>
 
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
+<div id="status">
+  <img id="status-splash" src="index.png" alt="裂界王旗">
+  <h1 id="status-title">裂界王旗</h1>
+  <div id="status-sub">RIFT SOVEREIGN</div>
+  <div id="progress-wrap"><div id="progress-fill"></div></div>
+  <div id="status-label">正在唤醒镜湖王廷…</div>
+  <div id="status-tips">A/D 策马 · Shift 疾驰 · S/↓ 投币 · J/Q/R 技能 · Esc 菜单 · 左右连晃甩下隐士</div>
+  <div id="status-notice"></div>
+</div>
+<div id="audio-hint">点击画面或按任意键开启原声配乐与音效</div>
 
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":77701636,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+<script src="index.js"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4047880,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
+  const statusOverlay = document.getElementById('status');
+  const progressFill = document.getElementById('progress-fill');
+  const statusLabel = document.getElementById('status-label');
+  const statusNotice = document.getElementById('status-notice');
+  const audioHint = document.getElementById('audio-hint');
 
-	let initializing = true;
-	let statusMode = '';
+  function showError(err) {
+    console.error(err);
+    statusNotice.style.display = 'block';
+    statusNotice.textContent = (err && err.message) ? err.message : String(err || '加载失败，请刷新重试');
+    statusLabel.textContent = '加载遇到问题';
+  }
 
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
+  const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+  if (missing.length !== 0) {
+    showError('当前浏览器缺少运行所需特性：' + missing.join(', '));
+    return;
+  }
 
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
+  engine.startGame({
+    onProgress: function (current, total) {
+      if (current > 0 && total > 0) {
+        const pct = Math.min(99, Math.max(3, Math.round((current / total) * 100)));
+        progressFill.style.width = pct + '%';
+        statusLabel.textContent = '正在唤醒镜湖王廷… ' + pct + '%';
+      } else {
+        statusLabel.textContent = '正在初始化引擎与像素世界…';
+      }
+    },
+  }).then(() => {
+    progressFill.style.width = '100%';
+    statusOverlay.style.opacity = '0';
+    setTimeout(() => statusOverlay.remove(), 460);
+    if (!window.__rsUnlocked && audioHint) {
+      audioHint.classList.add('show');
+    }
+  }, showError);
+})();
+</script>
+</body>
 </html>
-
